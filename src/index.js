@@ -7,12 +7,21 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 
 import Aboutus from './components/about-us/about-us';
 import Contactus from './components/about-us/contact-us';
-import UserProvider from './components/context/context';
+// import UserProvider from './components/context/context';
+import { UserContext } from './components/context/context';
+
+
+const user = {
+
+          name: 'ovinafas',
+          family : 'aghaei',
+          role :  'admin'
+}
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <UserProvider>
+    <UserContext.Provider value={user}>
       <BrowserRouter>
         <Routes>
           <Route path='/' element={<App />} />
@@ -20,6 +29,6 @@ root.render(
           <Route path='/contact' element={<Contactus />} />
         </Routes>
       </BrowserRouter>
-    </UserProvider>
+    </UserContext.Provider>
   </React.StrictMode>
 );
